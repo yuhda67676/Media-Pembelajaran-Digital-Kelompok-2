@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Editing - Media Digital</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .back-btn {
+            display: inline-flex; align-items: center; text-decoration: none;
+            color: #555; font-weight: 600; margin-bottom: 30px;
+            background: white; padding: 10px 20px; border-radius: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: 0.3s;
+        }
+        .back-btn:hover { color: #007BFF; transform: translateX(-5px); }
+
+        .play-btn {
+            background: #007BFF; color: white; border: none; padding: 12px 20px;
+            border-radius: 10px; width: 100%; cursor: pointer; font-weight: 600;
+            margin-top: 15px; transition: 0.3s; display: flex;
+            align-items: center; justify-content: center; gap: 10px;
+        }
+        .play-btn:hover { background: #0056b3; }
+
+        .btn-disabled {
+            background: #e0e0e0; color: #999; cursor: not-allowed; box-shadow: none;
+        }
+        .btn-disabled:hover { transform: none; background: #e0e0e0; }
+
+        /* Modal Styles */
+        .modal {
+            display: none; position: fixed; z-index: 9999; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0,0,0,0.85);
+            align-items: center; justify-content: center;
+        }
+        .modal-content {
+            background-color: #000; width: 90%; max-width: 800px;
+            border-radius: 15px; overflow: hidden; position: relative;
+            animation: popUp 0.3s ease-out; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .close {
+            position: absolute; top: 10px; right: 20px; color: white;
+            font-size: 30px; font-weight: bold; cursor: pointer; z-index: 10;
+        }
+        @keyframes popUp { from {transform: scale(0.9); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="video.html" class="active">Video Pembelajaran</a></li>
+            <li><a href="kuis.html">Kuis Interaktif</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <a href="video.html" class="back-btn">← Kembali ke Topik</a>
+
+        <div style="margin-bottom: 40px;">
+            <h2 style="text-align: left; margin-bottom: 10px;">🎬 Materi Editing Video</h2>
+            <p style="color: #666;">Pelajari teknik dasar hingga mahir dalam mengedit video.</p>
+        </div>
+        
+        <div class="video-gallery">
+
+            <div class="video-card">
+                <h3>1. Konsep Dasar Editing</h3>
+                <p style="font-size: 0.9em; color: #777; margin-top: 5px;">
+                    Memahami alur kerja dan prinsip dasar video editing.
+                </p>
+                <button class="play-btn openModalBtn" data-video="https://www.youtube.com/embed/VBZAaqChZmU?autoplay=1">
+                    ▶ Tonton Sekarang
+                </button>
+            </div>
+
+           <div class="video-card">
+                <h3>2. Rekomendasi Aplikasi Editing</h3>
+                <p style="font-size: 0.9em; color: #777; margin-top: 5px;">
+                    Mengenal berbagai aplikasi editing.
+                </p>
+                
+                <button class="play-btn openModalBtn" data-video="https://www.youtube.com/embed/YqTjRKzJpOI?autoplay=1">
+                    ▶ Tonton Sekarang
+                </button>
+            </div>
+
+            <div class="video-card">
+                <h3>3. Teknik Cutting</h3>
+                <p style="font-size: 0.9em; color: #777; margin-top: 5px;">Cara memotong klip dengan rapi.</p>
+                <button class="play-btn btn-disabled">⏳ Segera Hadir</button>
+            </div>
+
+            <div class="video-card">
+                <h3>4. Export & Rendering</h3>
+                <p style="font-size: 0.9em; color: #777; margin-top: 5px;">Menyimpan hasil video final.</p>
+                <button class="play-btn btn-disabled">⏳ Segera Hadir</button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Kelompok 2 | Pendidikan TIK</p>
+    </footer>
+
+    <div id="videoModal" class="modal">
+        <span class="close">&times;</span>
+        <div class="modal-content">
+            <iframe id="videoFrame" width="100%" height="450" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        var modal = document.getElementById("videoModal");
+        var iframe = document.getElementById("videoFrame");
+        var buttons = document.querySelectorAll(".openModalBtn");
+        var closeBtn = document.querySelector(".close");
+
+        buttons.forEach(btn => {
+            btn.addEventListener("click", function () {
+                iframe.src = this.getAttribute("data-video");
+                modal.style.display = "flex";
+            });
+        });
+
+        closeBtn.onclick = function () { modal.style.display = "none"; iframe.src = ""; }
+        window.onclick = function (e) { if (e.target == modal) { modal.style.display = "none"; iframe.src = ""; } }
+    </script>
+
+</body>
+</html>

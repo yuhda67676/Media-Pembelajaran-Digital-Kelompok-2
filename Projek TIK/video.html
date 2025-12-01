@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Topik - Media Digital</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .topic-icon {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .btn-topic {
+            display: inline-block;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+        .btn-topic:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 10px rgba(0,123,255,0.3);
+        }
+        .btn-disabled {
+            background-color: #e0e0e0;
+            color: #999;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="video.html" class="active">Video Pembelajaran</a></li>
+            <li><a href="kuis.html">Kuis Interaktif</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div style="text-align: center; margin: 40px 0;">
+            <h2 style="font-size: 2.5em; margin-bottom: 10px;">Topik Pembelajaran</h2>
+            <p style="color: #666;">Silakan pilih topik materi yang ingin Anda pelajari hari ini.</p>
+        </div>
+        
+        <div class="video-gallery">
+
+            <div class="video-card" style="text-align: center;">
+                <span class="topic-icon">📷</span>
+                <h3>Materi Kamera</h3>
+                <p>Pelajari teknik dasar fotografi, pengenalan lensa, dan cara kerja kamera secara mendalam.</p>
+                <a href="materi-kamera.html" class="btn-topic">Buka Materi</a>
+            </div>
+
+            <div class="video-card" style="text-align: center;">
+                <span class="topic-icon">🎬</span>
+                <h3>Materi Editing</h3>
+                <p>Tutorial cara mengedit video pembelajaran menggunakan software dasar.</p>
+                
+                <a href="materi-editing.html" class="btn-topic">Buka Materi</a>
+            </div>
+
+             <div class="video-card" style="text-align: center;">
+                <span class="topic-icon">🌐</span>
+                <h3>Materi Internet</h3>
+                <p>Memahami cara kerja internet dan jaringan komputer dasar.</p>
+                
+                <a href="materi-internet.html" class="btn-topic">Buka Materi</a>
+            </div>
+
+            <div class="video-card" style="text-align: center;">
+                <span class="topic-icon">📊</span>
+                <h3>Evaluasi Materi</h3>
+                <p>Video panduan mengerjakan evaluasi dan analisis data.</p>
+                <a href="#" class="btn-topic btn-disabled">Segera Hadir</a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Kelompok 2 | Pendidikan TIK</p>
+    </footer>
+
+</body>
+</html>

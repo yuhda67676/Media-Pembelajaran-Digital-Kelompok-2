@@ -1,0 +1,226 @@
+/* Import Font Keren (Poppins) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* === RESET DASAR === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    
+    /* === RAINBOW GRADIENT (WARNA-WARNI) === */
+    /* Kita masukkan: Pink -> Merah -> Kuning -> Hijau -> Biru -> Ungu */
+    background: linear-gradient(-45deg, 
+        #FF3CAC, /* Pink Mencolok */
+        #FF8C00, /* Oranye */
+        #2bd6c5, /* Hijau Tosca */
+        #2B86C5, /* Biru Laut */
+        #784BA0  /* Ungu */
+    );
+    
+    /* Ukuran diperbesar 6x lipat biar warnanya tidak menumpuk */
+    background-size: 600% 600%;
+    
+    /* Durasi 12 detik biar pergerakannya dinamis */
+    animation: gradientGerak 10s ease infinite;
+}
+
+/* Animasi gerakan (Jangan lupa pastikan kode ini ada di bawahnya) */
+@keyframes gradientGerak {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+/* === NAVIGASI (MENU) === */
+nav {
+    background-color: rgba(255, 255, 255, 0.9); /* Putih agak transparan */
+    backdrop-filter: blur(10px); /* Efek blur kaca (Glassmorphism) */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.5);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+nav ul li a {
+    display: block;
+    padding: 20px 25px;
+    text-decoration: none;
+    color: #444;
+    font-weight: 600;
+    transition: 0.3s;
+    border-radius: 0 0 10px 10px;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: #007BFF;
+    background-color: rgba(0, 123, 255, 0.1); /* Efek hover halus */
+}
+
+/* === HEADER (HERO SECTION) === */
+.hero {
+    /* Background Hero dibuat transparan agar menyatu dengan background body */
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(5px);
+    color: #333;
+    text-align: center;
+    padding: 80px 20px;
+    border-radius: 30px;
+    margin: 20px auto;
+    max-width: 1100px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.hero h1 {
+    font-size: 3em;
+    font-weight: 800;
+    margin-bottom: 10px;
+    /* Membuat teks berwarna gradasi */
+    background: -webkit-linear-gradient(45deg, #007BFF, #00d2ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    font-size: 1.2em;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+}
+
+.cta-btn {
+    display: inline-block;
+    background: linear-gradient(45deg, #007BFF, #0056b3);
+    color: white;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.5);
+}
+
+/* === LAYOUT KONTEN UTAMA === */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+    font-size: 2.2em;
+    text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+}
+
+/* === GRID SYSTEM === */
+.video-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* === KARTU (CARD) DESIGN === */
+.video-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+
+    /* --- TAMBAHAN BARU AGAR TOMBOL SEJAJAR --- */
+    display: flex;            /* 1. Aktifkan Flexbox */
+    flex-direction: column;   /* 2. Susun isi kartu ke bawah */
+    height: 100%;             /* 3. Paksa kartu setinggi kolom grid */
+}
+
+.video-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    background: white;
+}
+
+.video-card h3 {
+    margin-top: 15px;
+    color: #333;
+    font-size: 1.3em;
+    font-weight: 700;
+}
+
+/* --- TAMBAHAN PENTING --- */
+/* Ini triknya: Paragraf dipaksa mengisi ruang kosong */
+.video-card p {
+    flex-grow: 1;             /* Teks akan memanjang mengisi sisa ruang */
+    margin-bottom: 20px;      /* Memberi jarak aman ke tombol */
+}
+
+/* === TIM KELOMPOK === */
+.team-section {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(255,255,255,0.6);
+    margin-top: 50px;
+    border-radius: 20px 20px 0 0;
+}
+
+.team-members {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.member-badge {
+    background: white;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 0.9em;
+    color: #007BFF;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* === FOOTER === */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    color: #bbb;
+    font-size: 0.9em;
+}
+
+/* === RESPONSIF === */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2em; }
+    .hero { margin: 10px; border-radius: 20px; padding: 40px 20px; }
+    nav ul { padding: 0; }
+    nav ul li a { padding: 15px 10px; font-size: 13px; }
+}

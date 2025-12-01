@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif - Media Digital</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .quiz-icon { font-size: 50px; display: block; margin-bottom: 15px; text-align: center; }
+
+        /* Tombol Kuis */
+        .quiz-btn {
+            display: inline-block; background-color: #28a745; color: white;
+            text-decoration: none; padding: 12px 25px; border-radius: 50px;
+            font-weight: 600; width: 100%; text-align: center; margin-top: 15px;
+            border: none; cursor: pointer; transition: 0.3s;
+        }
+        .quiz-btn:hover {
+            background-color: #218838; transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(40,167,69,0.3);
+        }
+
+        .btn-disabled {
+            display: inline-block; background-color: #e0e0e0; color: #999;
+            padding: 12px 25px; border-radius: 50px; font-weight: 600;
+            width: 100%; text-align: center; margin-top: 15px;
+            border: none; cursor: not-allowed;
+        }
+        
+        /* Modal Popup */
+        .modal {
+            display: none; position: fixed; z-index: 9999;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            align-items: center; justify-content: center;
+        }
+        .modal-content {
+            background-color: white; width: 90%; max-width: 600px;
+            border-radius: 15px; padding: 30px; position: relative;
+            animation: popUp 0.3s ease-out; text-align: center;
+        }
+        .close {
+            position: absolute; top: 15px; right: 20px;
+            color: #333; font-size: 30px; font-weight: bold;
+            cursor: pointer; z-index: 10;
+        }
+
+        /* Tampilan Soal */
+        #quiz-container { display: none; }
+        .question-text { font-size: 1.2em; font-weight: bold; margin-bottom: 20px; color: #333; }
+        .option-btn {
+            display: block; width: 100%; padding: 12px; margin: 10px 0;
+            background: #f8f9fa; border: 2px solid #e9ecef;
+            border-radius: 8px; cursor: pointer; text-align: left;
+            font-size: 1em; transition: 0.2s;
+        }
+        .option-btn:hover { background: #e2e6ea; border-color: #adb5bd; }
+        
+        .correct { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724; }
+        .wrong { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; }
+        
+        .progress-container { width: 100%; background-color: #eee; height: 10px; border-radius: 5px; margin-bottom: 20px; overflow: hidden; }
+        .progress-bar { height: 100%; width: 0%; background-color: #007BFF; transition: width 0.3s; }
+
+        #result-container { display: none; }
+        .score-big { font-size: 3em; font-weight: bold; color: #007BFF; margin: 20px 0; }
+        
+        @keyframes popUp { from {transform: scale(0.9); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="video.html">Video Pembelajaran</a></li>
+            <li><a href="kuis.html" class="active">Kuis Interaktif</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div style="text-align: center; margin: 40px 0;">
+            <h2 style="font-size: 2.5em; margin-bottom: 10px;">Kuis Interaktif</h2>
+            <p style="color: #666;">Pilih topik kuis untuk menguji pemahaman Anda.</p>
+        </div>
+        
+        <div class="video-gallery">
+
+            <div class="video-card" style="text-align: center;">
+                <span class="quiz-icon">📝</span>
+                <h3>Kuis Kamera</h3>
+                <p>Soal latihan seputar pengenalan kamera (10 Soal).</p>
+                <button class="quiz-btn" onclick="openQuiz('kamera')">Mulai Kuis</button>
+            </div>
+
+            <div class="video-card" style="text-align: center;">
+                <span class="quiz-icon">🌐</span>
+                <h3>Kuis Internet</h3>
+                <p>Soal latihan jaringan dan internet (10 Soal).</p>
+                <button class="quiz-btn" onclick="openQuiz('internet')">Mulai Kuis</button>
+            </div>
+
+            <div class="video-card" style="text-align: center;">
+                <span class="quiz-icon">✂️</span>
+                <h3>Kuis Editing</h3>
+                <p>Soal latihan teknik editing video (10 Soal).</p>
+                <button class="quiz-btn" onclick="openQuiz('editing')">Mulai Kuis</button>
+            </div>
+
+            <div class="video-card" style="text-align: center;">
+                <span class="quiz-icon">🏆</span>
+                <h3>Ujian Akhir</h3>
+                <p>Evaluasi menyeluruh semua materi.</p>
+                <button class="btn-disabled">⏳ Segera Hadir</button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Kelompok 2 | Pendidikan TIK</p>
+    </footer>
+
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeQuiz()">&times;</span>
+            
+            <div id="start-screen">
+                <h2 style="color: #007BFF;">Siap Mengerjakan?</h2>
+                <p style="margin: 20px 0;">Kuis ini terdiri dari 10 soal pilihan ganda.</p>
+                <button class="quiz-btn" style="width: auto; padding: 10px 40px;" onclick="startQuiz()">Mulai Sekarang</button>
+            </div>
+
+            <div id="quiz-container">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="question-text" id="question">Pertanyaan...</div>
+                <div id="answer-buttons"></div>
+                <p style="font-size: 0.9em; color: #888; margin-top: 10px;">Soal <span id="current-question-num">1</span> dari 10</p>
+            </div>
+
+            <div id="result-container">
+                <h2>Kuis Selesai! 🎉</h2>
+                <p>Nilai kamu adalah:</p>
+                <div class="score-big" id="final-score">0</div>
+                <p id="feedback-text">Bagus!</p>
+                <button class="quiz-btn" onclick="startQuiz()">Coba Lagi</button>
+                <button class="quiz-btn" style="background-color: #6c757d; margin-left: 10px;" onclick="closeQuiz()">Tutup</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // === 1. GUDANG SOAL (DATABASE LENGKAP) ===
+        const allQuestions = {
+            'kamera': [
+                { question: "Apa fungsi utama Lensa?", answers: [ {text:"Simpan foto", correct:false}, {text:"Fokuskan cahaya", correct:true}, {text:"Rekam suara", correct:false}, {text:"Tampilkan foto", correct:false} ] },
+                { question: "Pengganti film pada kamera digital adalah?", answers: [ {text:"Shutter", correct:false}, {text:"Sensor Image", correct:true}, {text:"Baterai", correct:false}, {text:"Flash", correct:false} ] },
+                { question: "Teknik 'Half-Press' shutter bertujuan untuk?", answers: [ {text:"Langsung motret", correct:false}, {text:"Mematikan kamera", correct:false}, {text:"Mengunci fokus", correct:true}, {text:"Zoom in", correct:false} ] },
+                { question: "Tombol ikon 'Segitiga' (Play) untuk?", answers: [ {text:"Lihat hasil foto", correct:true}, {text:"Motret", correct:false}, {text:"Rekam", correct:false}, {text:"Hapus", correct:false} ] },
+                { question: "Media penyimpanan foto digital disebut?", answers: [ {text:"Baterai", correct:false}, {text:"SD Card", correct:true}, {text:"Lensa", correct:false}, {text:"Strap", correct:false} ] },
+                { question: "Jendela bidik untuk mengintip objek disebut?", answers: [ {text:"LCD", correct:false}, {text:"Viewfinder", correct:true}, {text:"Flash", correct:false}, {text:"Sensor", correct:false} ] },
+                { question: "Sumber daya listrik kamera adalah?", answers: [ {text:"Baterai", correct:true}, {text:"Memory", correct:false}, {text:"Lensa", correct:false}, {text:"Tripod", correct:false} ] },
+                { question: "Alat bantu cahaya di tempat gelap?", answers: [ {text:"Flash", correct:true}, {text:"Zoom", correct:false}, {text:"ISO", correct:false}, {text:"Shutter", correct:false} ] },
+                { question: "Mode Dial digunakan untuk?", answers: [ {text:"Ganti lensa", correct:false}, {text:"Pilih mode foto", correct:true}, {text:"Hapus foto", correct:false}, {text:"Zooming", correct:false} ] },
+                { question: "Fungsi strap kamera?", answers: [ {text:"Hiasan", correct:false}, {text:"Agar tidak jatuh", correct:true}, {text:"Pembersih lensa", correct:false}, {text:"Tutup lensa", correct:false} ] }
+            ],
+            'internet': [
+                { question: "Apa kepanjangan dari Internet?", answers: [ {text:"International Network", correct:false}, {text:"Interconnected Network", correct:true}, {text:"Internal Network", correct:false}, {text:"Intercom Net", correct:false} ] },
+                { question: "Jaringan leluhur internet yang dibuat militer AS adalah?", answers: [ {text:"ARPANET", correct:true}, {text:"INTRANE", correct:false}, {text:"CYBERNET", correct:false}, {text:"SKYNET", correct:false} ] },
+                { question: "Aplikasi untuk membuka halaman website disebut?", answers: [ {text:"Microsoft Word", correct:false}, {text:"Web Browser", correct:true}, {text:"Photoshop", correct:false}, {text:"File Explorer", correct:false} ] },
+                { question: "Contoh Web Browser yang populer adalah?", answers: [ {text:"Google Chrome", correct:true}, {text:"Windows Media Player", correct:false}, {text:"Adobe Reader", correct:false}, {text:"Paint", correct:false} ] },
+                { question: "Perusahaan penyedia layanan internet disebut?", answers: [ {text:"ISP (Internet Service Provider)", correct:true}, {text:"URL", correct:false}, {text:"HTTP", correct:false}, {text:"WWW", correct:false} ] },
+                { question: "Alamat unik setiap perangkat di jaringan disebut?", answers: [ {text:"Kode Pos", correct:false}, {text:"IP Address", correct:true}, {text:"Email", correct:false}, {text:"Username", correct:false} ] },
+                { question: "Teknologi internet tanpa kabel disebut?", answers: [ {text:"LAN", correct:false}, {text:"Wi-Fi", correct:true}, {text:"Dial-Up", correct:false}, {text:"Fiber Optic", correct:false} ] },
+                { question: "Apa kepanjangan dari WWW?", answers: [ {text:"World Wide Web", correct:true}, {text:"World Web Wide", correct:false}, {text:"Wide World Web", correct:false}, {text:"Web World Wide", correct:false} ] },
+                { question: "Kabel internet tercepat yang menggunakan cahaya adalah?", answers: [ {text:"Kabel Tembaga", correct:false}, {text:"Fiber Optic", correct:true}, {text:"Kabel Antena", correct:false}, {text:"Kabel Telepon", correct:false} ] },
+                { question: "Fungsi Search Engine (Google) adalah?", answers: [ {text:"Membuat website", correct:false}, {text:"Mencari informasi", correct:true}, {text:"Mengedit video", correct:false}, {text:"Mengirim email", correct:false} ] }
+            ],
+            'editing': [
+                { question: "Apa definisi sederhana dari Video Editing?", answers: [ {text:"Merekam video baru", correct:false}, {text:"Memotong dan menggabungkan klip", correct:true}, {text:"Menonton video", correct:false}, {text:"Menghapus video", correct:false} ] },
+                { question: "Area kerja utama tempat menyusun klip video disebut?", answers: [ {text:"Timeline", correct:true}, {text:"Canvas", correct:false}, {text:"Browser", correct:false}, {text:"Effect Control", correct:false} ] },
+                { question: "Istilah untuk membuang bagian video yang tidak diinginkan adalah?", answers: [ {text:"Copy", correct:false}, {text:"Paste", correct:false}, {text:"Trim / Cut", correct:true}, {text:"Zoom", correct:false} ] },
+                { question: "Efek perpindahan antar dua video disebut?", answers: [ {text:"Animation", correct:false}, {text:"Transition", correct:true}, {text:"Color Grading", correct:false}, {text:"Keyframe", correct:false} ] },
+                { question: "Proses mengubah proyek editing menjadi file video jadi (MP4) disebut?", answers: [ {text:"Rendering / Export", correct:true}, {text:"Saving", correct:false}, {text:"Recording", correct:false}, {text:"Buffering", correct:false} ] },
+                { question: "Format file video yang paling umum digunakan adalah?", answers: [ {text:".MP3", correct:false}, {text:".JPG", correct:false}, {text:".MP4", correct:true}, {text:".TXT", correct:false} ] },
+                { question: "Langkah memasukkan file video mentah ke dalam aplikasi editing disebut?", answers: [ {text:"Export", correct:false}, {text:"Import", correct:true}, {text:"Delete", correct:false}, {text:"Render", correct:false} ] },
+                { question: "Agar suara dialog lebih jelas, kita bisa menambahkan?", answers: [ {text:"Backsound yang keras", correct:false}, {text:"Efek visual", correct:false}, {text:"Subtitle / Teks", correct:true}, {text:"Transisi", correct:false} ] },
+                { question: "Contoh aplikasi editing video di HP adalah?", answers: [ {text:"Microsoft Excel", correct:false}, {text:"CapCut", correct:true}, {text:"Paint", correct:false}, {text:"Notepad", correct:false} ] },
+                { question: "Lapisan-lapisan video dan audio di Timeline disebut?", answers: [ {text:"Layer / Track", correct:true}, {text:"Bar", correct:false}, {text:"Menu", correct:false}, {text:"Folder", correct:false} ] }
+            ]
+        };
+
+        // === 2. VARIABEL KONTROL ===
+        let currentQuestions = []; // Soal yang sedang aktif (bisa kamera, bisa internet)
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const modal = document.getElementById("quizModal");
+        const startScreen = document.getElementById("start-screen");
+        const quizContainer = document.getElementById("quiz-container");
+        const resultContainer = document.getElementById("result-container");
+        const questionElement = document.getElementById("question");
+        const answerButtonsElement = document.getElementById("answer-buttons");
+        const progressBar = document.getElementById("progressBar");
+        const questionNumSpan = document.getElementById("current-question-num");
+
+        // === 3. FUNGSI LOGIKA ===
+        function openQuiz(topic) {
+            // Pilih soal berdasarkan topik yang diklik
+            if (allQuestions[topic]) {
+                currentQuestions = allQuestions[topic]; // Muat soal yang sesuai
+                modal.style.display = "flex";
+                startScreen.style.display = "block";
+                quizContainer.style.display = "none";
+                resultContainer.style.display = "none";
+            } else {
+                alert("Maaf, soal untuk topik ini belum tersedia.");
+            }
+        }
+
+        function closeQuiz() {
+            modal.style.display = "none";
+        }
+
+        function startQuiz() {
+            startScreen.style.display = "none";
+            resultContainer.style.display = "none";
+            quizContainer.style.display = "block";
+            currentQuestionIndex = 0;
+            score = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            resetState();
+            let currentQuestion = currentQuestions[currentQuestionIndex];
+            questionElement.innerText = currentQuestion.question;
+            questionNumSpan.innerText = currentQuestionIndex + 1;
+
+            let progress = ((currentQuestionIndex) / currentQuestions.length) * 100;
+            progressBar.style.width = progress + "%";
+
+            currentQuestion.answers.forEach(answer => {
+                const button = document.createElement("button");
+                button.innerText = answer.text;
+                button.classList.add("option-btn");
+                if (answer.correct) button.dataset.correct = answer.correct;
+                button.addEventListener("click", selectAnswer);
+                answerButtonsElement.appendChild(button);
+            });
+        }
+
+        function resetState() {
+            while (answerButtonsElement.firstChild) {
+                answerButtonsElement.removeChild(answerButtonsElement.firstChild);
+            }
+        }
+
+        function selectAnswer(e) {
+            const selectedBtn = e.target;
+            const isCorrect = selectedBtn.dataset.correct === "true";
+            
+            if (isCorrect) {
+                selectedBtn.classList.add("correct");
+                score += 10;
+            } else {
+                selectedBtn.classList.add("wrong");
+            }
+
+            Array.from(answerButtonsElement.children).forEach(button => {
+                if (button.dataset.correct === "true") button.classList.add("correct");
+                button.disabled = true;
+            });
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < currentQuestions.length) {
+                    showQuestion();
+                } else {
+                    showResult();
+                }
+            }, 1000);
+        }
+
+        function showResult() {
+            quizContainer.style.display = "none";
+            resultContainer.style.display = "block";
+            
+            const scoreElement = document.getElementById("final-score");
+            const feedbackElement = document.getElementById("feedback-text");
+            
+            scoreElement.innerText = score;
+            progressBar.style.width = "100%";
+
+            if(score >= 80) {
+                feedbackElement.innerText = "Luar Biasa! Kamu menguasai materi ini. 🌟";
+                feedbackElement.style.color = "green";
+            } else if (score >= 60) {
+                feedbackElement.innerText = "Bagus! Tingkatkan lagi belajarnya. 👍";
+                feedbackElement.style.color = "orange";
+            } else {
+                feedbackElement.innerText = "Jangan menyerah! Tonton videonya lagi ya. 💪";
+                feedbackElement.style.color = "red";
+            }
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) closeQuiz();
+        }
+    </script>
+
+</body>
+</html>
